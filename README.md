@@ -5,7 +5,7 @@ Interactive Java Array practice dashboard.
 
 ## Open the dashboard
 
-file:///C:/Users/yredd/Downloads/java-array-dashboard/java-array-dashboard/index.html
+https://yreddys.github.io/React_Examples/
 
 ## Features
 
