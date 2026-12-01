@@ -5,9 +5,7 @@ Interactive Java Array practice dashboard.
 
 ## Open the dashboard
 
-After enabling GitHub Pages, visit:
-
-`https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY-NAME/`
+file:///C:/Users/yredd/Downloads/java-array-dashboard/java-array-dashboard/index.html
 
 ## Features
 
