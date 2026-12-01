@@ -18,7 +18,7 @@ summary{cursor:pointer;list-style:none;display:flex;justify-content:space-betwee
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{border:1px solid var(--border);background:white;padding:10px 14px;border-radius:10px;cursor:pointer}
 button.primary{background:#202124;color:white;border-color:#202124}.subheading{font-size:21px;margin:30px 0 12px}.hint{font-size:13px;line-height:1.5}
 .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{border-bottom:1px solid var(--border);padding:12px 10px;text-align:left}th{color:var(--muted);font-size:13px}td{font-size:14px}.center{text-align:center}
-.footer{font-size:12px;margin:18px 2px 0}@media(max-width:600px){body{padding:18px 10px}.panel{padding:16px}.section-name{font-size:17px}.task{font-size:15px}}
+.revision-section{border-top:1px solid var(--border);padding:15px 0 6px}.revision-section:first-child{border-top:0}.revision-section summary{padding:2px 0}.revision-section .section-name{font-size:17px}.revision-table{margin-top:12px}.revision-table table{min-width:520px}.revision-table th:first-child,.revision-table td:first-child{width:55%}.footer{font-size:12px;margin:18px 2px 0}@media(max-width:600px){body{padding:18px 10px}.panel{padding:16px}.section-name{font-size:17px}.task{font-size:15px}}
 </style>
 </head>
 <body><main class="container">
@@ -32,8 +32,12 @@ button.primary{background:#202124;color:white;border-color:#202124}.subheading{f
 <p class="hint">Checklist and revision marks are saved automatically in this browser on this device.</p>
 </section>
 <h2 class="subheading">Revision tracker</h2>
-<section class="panel"><div class="table-wrap"><table><thead><tr><th>Program</th><th class="center">Revision 1</th><th class="center">Revision 2</th><th class="center">Revision 3</th></tr></thead><tbody id="revisionRows"></tbody></table></div>
-<p class="hint">Tick a revision after solving that program again without looking at your previous code.</p></section>
+<section class="panel">
+<div class="progress-head"><div class="progress-title">Revision progress</div><div class="section-count" id="revisionSummary">0 revisions completed</div></div>
+<div class="toolbar"><button id="expandRevisionAll">Expand all revisions</button><button id="collapseRevisionAll">Collapse all revisions</button></div>
+<div id="revisionSections"></div>
+<p class="hint">Every program from all sections appears here. Expand a section to mark Revision 1, 2 and 3 for each program.</p>
+</section>
 <p class="footer">Java Learning Checklist · Progress is stored locally in your browser.</p>
 </main>
 <script>
@@ -51,7 +55,15 @@ const groups = [
 {title:"6. String – Intermediate Programs",items:[
 "Find duplicate characters","Find frequency of each character","Find first non-repeated character","Find first repeated character","Remove duplicate characters","Check anagram strings","Check whether two strings are rotations","Find the longest word in a sentence","Find the shortest word in a sentence","Count occurrences of a substring","Replace a character without replace()","Find common characters in two strings","Sort characters in a string","Find maximum occurring character"]},
 {title:"7. String – Interview Programs",items:[
-"Longest substring without repeating characters","Longest palindromic substring","String compression (aabbcc → a2b2c2)","Group anagrams","Check balanced parentheses","Find longest common prefix","Find all permutations of a string","Find minimum characters to make palindrome","Find the longest repeating character replacement","Find the minimum window substring"]}
+"Longest substring without repeating characters","Longest palindromic substring","String compression (aabbcc → a2b2c2)","Group anagrams","Check balanced parentheses","Find longest common prefix","Find all permutations of a string","Find minimum characters to make palindrome","Find the longest repeating character replacement","Find the minimum window substring"]},
+{title:"8. HashMap – Basic Programs",items:[
+"Create a HashMap and add, retrieve and remove entries","Iterate through keys, values and entries","Check whether a key or value exists","Count frequency of each number in an array","Count frequency of each word in a sentence","Find duplicate elements in an array using HashMap","Find the first non-repeated character using LinkedHashMap","Sort a HashMap by keys"]},
+{title:"9. HashMap – Interview Programs",items:[
+"Two Sum using HashMap","Find the element with the highest frequency","Find the first repeating element in an array","Find common elements in two arrays using HashMap","Group words that are anagrams using HashMap","Find subarrays with sum equal to K using prefix sum and HashMap"]},
+{title:"10. Java 8 – Basic Programs",items:[
+"Print list elements using forEach()","Sort a list using a lambda expression","Filter even numbers using Stream API","Convert a list of strings to uppercase using map()","Find the count of elements using count()","Remove duplicate elements using distinct()","Find minimum and maximum using min() and max()","Convert a List to a Map using Collectors.toMap()"]},
+{title:"11. Java 8 – Intermediate Programs",items:[
+"Find duplicate elements in a list using Streams","Find frequency of each character using groupingBy()","Find the first non-repeated character using Streams","Find the second-highest number using Streams","Group employees by department using groupingBy()","Find the highest-paid employee in each department","Partition numbers into even and odd using partitioningBy()","Sort employees by salary using Comparator and Streams"]}
 ];
 const KEY="java-learning-checklist-v2", allItems=groups.flatMap(g=>g.items);
 const emptyState=()=>({completed:{},revisions:{}});
@@ -81,15 +93,50 @@ function renderSections(){
  });updateProgress();
 }
 function renderRevisions(){
- const body=document.getElementById("revisionRows");body.innerHTML="";
- allItems.forEach(item=>{const row=document.createElement("tr"),name=document.createElement("td");name.textContent=item;row.append(name);
-  for(let n=1;n<=3;n++){const cell=document.createElement("td"),cb=document.createElement("input");cell.className="center";cb.type="checkbox";cb.className="revision-check";
-   cb.checked=!!(state.revisions[item]&&state.revisions[item][n]);cb.setAttribute("aria-label",`${item}, revision ${n}`);
-   cb.addEventListener("change",()=>{if(!state.revisions[item])state.revisions[item]={};state.revisions[item][n]=cb.checked;saveState()});cell.append(cb);row.append(cell)}
-  body.append(row)});
+ const root=document.getElementById("revisionSections");root.innerHTML="";
+ let completedRevisions=0;
+ groups.forEach((group,index)=>{
+  const section=document.createElement("details");section.className="revision-section";section.open=index===0;
+  const summary=document.createElement("summary"),left=document.createElement("div"),title=document.createElement("div"),count=document.createElement("div"),arrow=document.createElement("span");
+  title.className="section-name";title.textContent=group.title;
+  count.className="section-count";
+  const doneForGroup=group.items.reduce((total,item)=>total+[1,2,3].filter(n=>state.revisions[item]&&state.revisions[item][n]).length,0);
+  const possible=group.items.length*3;
+  count.textContent=`${doneForGroup} / ${possible} revisions completed`;
+  arrow.className="chevron";arrow.textContent="⌄";
+  left.append(title,count);summary.append(left,arrow);section.append(summary);
+
+  const wrap=document.createElement("div");wrap.className="table-wrap revision-table";
+  const table=document.createElement("table"),thead=document.createElement("thead"),headRow=document.createElement("tr");
+  ["Program","Revision 1","Revision 2","Revision 3"].forEach((label,i)=>{const th=document.createElement("th");th.textContent=label;if(i>0)th.className="center";headRow.append(th)});
+  thead.append(headRow);table.append(thead);
+  const body=document.createElement("tbody");
+  group.items.forEach(item=>{
+   const row=document.createElement("tr"),name=document.createElement("td");name.textContent=item;row.append(name);
+   for(let n=1;n<=3;n++){
+    const cell=document.createElement("td"),cb=document.createElement("input");
+    cell.className="center";cb.type="checkbox";cb.className="revision-check";
+    cb.checked=!!(state.revisions[item]&&state.revisions[item][n]);
+    if(cb.checked)completedRevisions++;
+    cb.setAttribute("aria-label",`${item}, revision ${n}`);
+    cb.addEventListener("change",()=>{
+     if(!state.revisions[item])state.revisions[item]={};
+     state.revisions[item][n]=cb.checked;saveState();renderRevisions();
+    });
+    cell.append(cb);row.append(cell);
+   }
+   body.append(row);
+  });
+  table.append(body);wrap.append(table);section.append(wrap);root.append(section);
+ });
+ const total=allItems.length*3;
+ document.getElementById("revisionSummary").textContent=`${completedRevisions} / ${total} revisions completed`;
 }
+
 document.getElementById("resetAll").addEventListener("click",()=>{if(!confirm("Reset all completed programs and revision marks? This cannot be undone."))return;state=emptyState();saveState();renderSections();renderRevisions()});
 document.getElementById("expandAll").addEventListener("click",()=>document.querySelectorAll("#sections details").forEach(d=>d.open=true));
 document.getElementById("collapseAll").addEventListener("click",()=>document.querySelectorAll("#sections details").forEach(d=>d.open=false));
+document.getElementById("expandRevisionAll").addEventListener("click",()=>document.querySelectorAll("#revisionSections details").forEach(d=>d.open=true));
+document.getElementById("collapseRevisionAll").addEventListener("click",()=>document.querySelectorAll("#revisionSections details").forEach(d=>d.open=false));
 renderSections();renderRevisions();
 </script></body></html>
