@@ -9,7 +9,6 @@ https://yreddys.github.io/React_Examples/
 
 ## Features
 
-- Array programs grouped into Basic, Intermediate and Interview levels.
 - Clickable completion checkboxes.
 - Automatically calculated completed count and progress percentage.
 - Expand/collapse sections.
