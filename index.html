@@ -1,299 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Java Learning Checklist</title>
-  <style>
-    :root {
-      --bg: #f7f8fa; --panel: #fff; --text: #202124; --muted: #6b7280;
-      --border: #e5e7eb; --green: #16a34a; --green-dark: #15803d;
-      --track: #eef0f2; --shadow: 0 2px 12px rgba(0,0,0,.045);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 28px 16px 56px; background: var(--bg);
-      color: var(--text); font-family: Arial, Helvetica, sans-serif;
-    }
-    .container { max-width: 980px; margin: 0 auto; }
-    h1 { font-size: 28px; margin: 0 0 20px; font-weight: 700; }
-    .panel {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
-      padding: 22px; box-shadow: var(--shadow);
-    }
-    .progress-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    .progress-title { font-size: 21px; font-weight: 700; }
-    .percent { color: var(--green-dark); font-size: 29px; font-weight: 700; }
-    .bar { height: 12px; background: var(--track); border-radius: 99px; overflow:hidden; margin: 10px 0 8px; }
-    .bar-fill { height:100%; width:0%; background:var(--green); border-radius:99px; transition:width .2s ease; }
-    .summary { color:var(--muted); font-size:15px; margin-bottom: 24px; }
-    details { border-top: 1px solid var(--border); padding: 17px 0 8px; }
-    details:first-of-type { border-top:0; padding-top: 4px; }
-    summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    summary::-webkit-details-marker { display:none; }
-    .section-name { font-size:20px; font-weight:700; }
-    .section-count { color:var(--muted); font-size:14px; margin-top:7px; }
-    .chevron { color:var(--muted); font-size:22px; transition:transform .15s; }
-    details[open] .chevron { transform:rotate(180deg); }
-    .items { padding: 13px 2px 2px; }
-    .task {
-      display:flex; align-items:center; gap:13px; padding:10px 2px;
-      font-size:17px; line-height:1.35; cursor:pointer;
-    }
-    .task input, .revision-check {
-      width:19px; height:19px; accent-color:#202124; cursor:pointer; flex:0 0 auto;
-    }
-    .task span { flex:1; }
-    .task input:checked + span { color:#555; }
-    .toolbar { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; }
-    button {
-      border:1px solid var(--border); background:#fff; color:var(--text);
-      padding:10px 14px; border-radius:10px; font-size:14px; cursor:pointer;
-    }
-    button:hover { background:#f3f4f6; }
-    button.primary { background:#202124; color:white; border-color:#202124; }
-    button.primary:hover { background:#3b3b3b; }
-    .subheading { font-size:21px; margin:30px 0 12px; }
-    .hint { color:var(--muted); font-size:13px; line-height:1.5; margin:8px 0 0; }
-    .table-wrap { overflow-x:auto; }
-    table { width:100%; border-collapse:collapse; min-width:520px; }
-    th, td { border-bottom:1px solid var(--border); text-align:left; padding:12px 10px; }
-    th { color:var(--muted); font-weight:600; font-size:13px; }
-    td { font-size:14px; }
-    td.center, th.center { text-align:center; }
-    .status { color:var(--muted); font-size:13px; }
-    .footer { color:var(--muted); font-size:12px; margin:18px 2px 0; }
-    @media (max-width:600px) {
-      body { padding:18px 10px 40px; }
-      .panel { padding:16px; border-radius:17px; }
-      h1 { font-size:24px; }
-      .section-name { font-size:17px; }
-      .task { font-size:15px; }
-      .progress-title { font-size:18px; }
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java Learning Checklist</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--text:#202124;--muted:#6b7280;--border:#e5e7eb;--green:#16a34a;--track:#eef0f2}
+*{box-sizing:border-box}body{margin:0;padding:28px 16px 56px;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+.container{max-width:980px;margin:auto}h1{font-size:28px;margin:0 0 20px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 2px 12px #0000000b}
+.progress-head{display:flex;justify-content:space-between;align-items:center}.progress-title{font-size:21px;font-weight:700}.percent{color:#15803d;font-size:29px;font-weight:700}
+.bar{height:12px;background:var(--track);border-radius:99px;overflow:hidden;margin:10px 0 8px}.bar-fill{height:100%;width:0;background:var(--green);transition:width .2s}
+.summary,.section-count,.hint,.footer{color:var(--muted)}.summary{font-size:15px;margin-bottom:24px}
+details{border-top:1px solid var(--border);padding:17px 0 8px}details:first-of-type{border-top:0;padding-top:4px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}
+.section-name{font-size:20px;font-weight:700}.section-count{font-size:14px;margin-top:7px}.chevron{font-size:22px;color:var(--muted)}details[open] .chevron{transform:rotate(180deg)}
+.items{padding:13px 2px 2px}.task{display:flex;align-items:center;gap:13px;padding:10px 2px;font-size:17px;cursor:pointer}
+.task input,.revision-check{width:19px;height:19px;accent-color:#202124;cursor:pointer}.task span{flex:1}.task input:checked+span{color:#555}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{border:1px solid var(--border);background:white;padding:10px 14px;border-radius:10px;cursor:pointer}
+button.primary{background:#202124;color:white;border-color:#202124}.subheading{font-size:21px;margin:30px 0 12px}.hint{font-size:13px;line-height:1.5}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{border-bottom:1px solid var(--border);padding:12px 10px;text-align:left}th{color:var(--muted);font-size:13px}td{font-size:14px}.center{text-align:center}
+.footer{font-size:12px;margin:18px 2px 0}@media(max-width:600px){body{padding:18px 10px}.panel{padding:16px}.section-name{font-size:17px}.task{font-size:15px}}
+</style>
 </head>
-<body>
-  <main class="container">
-    <h1>Java Learning Checklist</h1>
-    <section class="panel" aria-label="Java array practice tracker">
-      <div class="progress-head">
-        <div class="progress-title">Practice progress</div>
-        <div class="percent" id="overallPercent">0%</div>
-      </div>
-      <div class="bar" role="progressbar" aria-label="Overall completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBar">
-        <div class="bar-fill" id="overallFill"></div>
-      </div>
-      <div class="summary" id="overallSummary">0 / 37 programs completed</div>
-
-      <div id="sections"></div>
-
-      <div class="toolbar">
-        <button class="primary" id="resetAll">Reset all progress</button>
-        <button id="expandAll">Expand all</button>
-        <button id="collapseAll">Collapse all</button>
-      </div>
-      <p class="hint">Your checklist and revision marks are saved automatically in this browser on this device.</p>
-    </section>
-
-    <h2 class="subheading">Revision tracker</h2>
-    <section class="panel">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Program</th><th class="center">Revision 1</th><th class="center">Revision 2</th><th class="center">Revision 3</th></tr>
-          </thead>
-          <tbody id="revisionRows"></tbody>
-        </table>
-      </div>
-      <p class="hint">Tick a revision after solving that program again without looking at your previous code.</p>
-    </section>
-    <p class="footer">Java Array Practice · Progress is stored locally in your browser.</p>
-  </main>
-
-  <script>
-    const groups = [
-      {
-        title: "1. Array – Basic Programs",
-        items: [
-          "Print all array elements",
-          "Find sum of array elements",
-          "Find average of array elements",
-          "Find maximum element",
-          "Find minimum element",
-          "Find second largest element",
-          "Find second smallest element",
-          "Count even and odd numbers",
-          "Count positive and negative numbers",
-          "Search an element in an array",
-          "Reverse an array",
-          "Copy one array into another"
-        ]
-      },
-      {
-        title: "2. Array – Intermediate Programs",
-        items: [
-          "Sort array in ascending order",
-          "Sort array in descending order",
-          "Find duplicate elements",
-          "Remove duplicate elements",
-          "Find frequency of each element",
-          "Find missing number",
-          "Find common elements in two arrays",
-          "Merge two arrays",
-          "Move zeros to the end",
-          "Move negative numbers to one side",
-          "Rotate array left by one position",
-          "Rotate array right by one position",
-          "Find pairs whose sum equals target",
-          "Find maximum difference between elements",
-          "Find leaders in an array"
-        ]
-      },
-      {
-        title: "3. Array – Interview Programs",
-        items: [
-          "Two Sum problem",
-          "Find majority element",
-          "Maximum subarray sum (Kadane's Algorithm)",
-          "Find subarray with given sum",
-          "Find longest consecutive sequence",
-          "Find intersection of two arrays",
-          "Find union of two arrays",
-          "Find equilibrium index",
-          "Product of array except self",
-          "Best time to buy and sell stock"
-        ]
-      }
-    ];
-
-    const STORAGE_KEY = "java-array-practice-v1";
-    const allItems = groups.flatMap(group => group.items);
-    const defaultState = () => ({ completed: {}, revisions: {} });
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return saved && typeof saved === "object" ? {
-          completed: saved.completed || {},
-          revisions: saved.revisions || {}
-        } : defaultState();
-      } catch {
-        return defaultState();
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateProgress();
-    }
-
-    function updateProgress() {
-      const completed = allItems.filter(item => !!state.completed[item]).length;
-      const total = allItems.length;
-      const percent = total ? Math.round(completed / total * 100) : 0;
-      document.getElementById("overallPercent").textContent = percent + "%";
-      document.getElementById("overallSummary").textContent = `${completed} / ${total} programs completed`;
-      document.getElementById("overallFill").style.width = percent + "%";
-      document.getElementById("overallBar").setAttribute("aria-valuenow", percent);
-
-      groups.forEach((group, index) => {
-        const count = group.items.filter(item => !!state.completed[item]).length;
-        const node = document.getElementById(`section-count-${index}`);
-        if (node) node.textContent = `${count} / ${group.items.length} completed`;
-      });
-    }
-
-    function renderSections() {
-      const root = document.getElementById("sections");
-      root.innerHTML = "";
-      groups.forEach((group, groupIndex) => {
-        const details = document.createElement("details");
-        details.open = groupIndex === 0;
-        const summary = document.createElement("summary");
-        const left = document.createElement("div");
-        const title = document.createElement("div");
-        title.className = "section-name";
-        title.textContent = group.title;
-        const count = document.createElement("div");
-        count.className = "section-count";
-        count.id = `section-count-${groupIndex}`;
-        left.append(title, count);
-        const chevron = document.createElement("span");
-        chevron.className = "chevron";
-        chevron.textContent = "⌄";
-        summary.append(left, chevron);
-        details.append(summary);
-
-        const items = document.createElement("div");
-        items.className = "items";
-        group.items.forEach(item => {
-          const label = document.createElement("label");
-          label.className = "task";
-          const checkbox = document.createElement("input");
-          checkbox.type = "checkbox";
-          checkbox.checked = !!state.completed[item];
-          checkbox.addEventListener("change", () => {
-            state.completed[item] = checkbox.checked;
-            saveState();
-          });
-          const text = document.createElement("span");
-          text.textContent = item;
-          label.append(checkbox, text);
-          items.append(label);
-        });
-        details.append(items);
-        root.append(details);
-      });
-      updateProgress();
-    }
-
-    function renderRevisions() {
-      const body = document.getElementById("revisionRows");
-      body.innerHTML = "";
-      allItems.forEach(item => {
-        const row = document.createElement("tr");
-        const name = document.createElement("td");
-        name.textContent = item;
-        row.append(name);
-        for (let revision = 1; revision <= 3; revision++) {
-          const cell = document.createElement("td");
-          cell.className = "center";
-          const checkbox = document.createElement("input");
-          checkbox.type = "checkbox";
-          checkbox.className = "revision-check";
-          checkbox.checked = !!(state.revisions[item] && state.revisions[item][revision]);
-          checkbox.setAttribute("aria-label", `${item}, revision ${revision}`);
-          checkbox.addEventListener("change", () => {
-            if (!state.revisions[item]) state.revisions[item] = {};
-            state.revisions[item][revision] = checkbox.checked;
-            saveState();
-          });
-          cell.append(checkbox);
-          row.append(cell);
-        }
-        body.append(row);
-      });
-    }
-
-    document.getElementById("resetAll").addEventListener("click", () => {
-      if (!confirm("Reset all completed programs and revision marks? This cannot be undone.")) return;
-      state = defaultState();
-      saveState();
-      renderSections();
-      renderRevisions();
-    });
-
-    document.getElementById("expandAll").addEventListener("click", () => {
-      document.querySelectorAll("#sections details").forEach(detail => detail.open = true);
-    });
-    document.getElementById("collapseAll").addEventListener("click", () => {
-      document.querySelectorAll("#sections details").forEach(detail => detail.open = false);
-    });
-
-    renderSections();
-    renderRevisions();
-  </script>
-</body>
-</html>
+<body><main class="container">
+<h1>Java Learning Checklist</h1>
+<section class="panel">
+<div class="progress-head"><div class="progress-title">Practice progress</div><div class="percent" id="overallPercent">0%</div></div>
+<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBar"><div class="bar-fill" id="overallFill"></div></div>
+<div class="summary" id="overallSummary">0 programs completed</div>
+<div id="sections"></div>
+<div class="toolbar"><button class="primary" id="resetAll">Reset all progress</button><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button></div>
+<p class="hint">Checklist and revision marks are saved automatically in this browser on this device.</p>
+</section>
+<h2 class="subheading">Revision tracker</h2>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Program</th><th class="center">Revision 1</th><th class="center">Revision 2</th><th class="center">Revision 3</th></tr></thead><tbody id="revisionRows"></tbody></table></div>
+<p class="hint">Tick a revision after solving that program again without looking at your previous code.</p></section>
+<p class="footer">Java Learning Checklist · Progress is stored locally in your browser.</p>
+</main>
+<script>
+const groups = [
+{title:"1. Number – Basic Programs",items:[
+"Check even or odd number","Check positive, negative or zero","Find the largest of two numbers","Find the largest of three numbers","Swap two numbers","Check leap year","Find factorial of a number","Print multiplication table","Find sum of digits","Reverse a number","Check palindrome number","Check prime number","Print prime numbers within a range","Check Armstrong number","Check perfect number","Print Fibonacci series","Find GCD and LCM"]},
+{title:"2. Array – Basic Programs",items:[
+"Print all array elements","Find sum of array elements","Find average of array elements","Find maximum element","Find minimum element","Find second largest element","Find second smallest element","Count even and odd numbers","Count positive and negative numbers","Search an element in an array","Reverse an array","Copy one array into another"]},
+{title:"3. Array – Intermediate Programs",items:[
+"Sort array in ascending order","Sort array in descending order","Find duplicate elements","Remove duplicate elements","Find frequency of each element","Find missing number","Find common elements in two arrays","Merge two arrays","Move zeros to the end","Move negative numbers to one side","Rotate array left by one position","Rotate array right by one position","Find pairs whose sum equals target","Find maximum difference between elements","Find leaders in an array"]},
+{title:"4. Array – Interview Programs",items:[
+"Two Sum problem","Find majority element","Maximum subarray sum (Kadane's Algorithm)","Find subarray with given sum","Find longest consecutive sequence","Find intersection of two arrays","Find union of two arrays","Find equilibrium index","Product of array except self","Best time to buy and sell stock"]},
+{title:"5. String – Basic Programs",items:[
+"Reverse a string","Check palindrome string","Count vowels and consonants","Count characters in a string","Count words in a sentence","Convert lowercase to uppercase","Convert uppercase to lowercase","Remove spaces from a string","Find string length without length()","Compare two strings","Reverse each word in a sentence","Reverse the order of words"]},
+{title:"6. String – Intermediate Programs",items:[
+"Find duplicate characters","Find frequency of each character","Find first non-repeated character","Find first repeated character","Remove duplicate characters","Check anagram strings","Check whether two strings are rotations","Find the longest word in a sentence","Find the shortest word in a sentence","Count occurrences of a substring","Replace a character without replace()","Find common characters in two strings","Sort characters in a string","Find maximum occurring character"]},
+{title:"7. String – Interview Programs",items:[
+"Longest substring without repeating characters","Longest palindromic substring","String compression (aabbcc → a2b2c2)","Group anagrams","Check balanced parentheses","Find longest common prefix","Find all permutations of a string","Find minimum characters to make palindrome","Find the longest repeating character replacement","Find the minimum window substring"]}
+];
+const KEY="java-learning-checklist-v2", allItems=groups.flatMap(g=>g.items);
+const emptyState=()=>({completed:{},revisions:{}});
+let state=loadState();
+function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&typeof s==="object"?{completed:s.completed||{},revisions:s.revisions||{}}:emptyState()}catch{return emptyState()}}
+function saveState(){localStorage.setItem(KEY,JSON.stringify(state));updateProgress()}
+function updateProgress(){
+ const done=allItems.filter(x=>state.completed[x]).length,total=allItems.length,pct=total?Math.round(done/total*100):0;
+ document.getElementById("overallPercent").textContent=pct+"%";
+ document.getElementById("overallSummary").textContent=`${done} / ${total} programs completed`;
+ document.getElementById("overallFill").style.width=pct+"%";
+ document.getElementById("overallBar").setAttribute("aria-valuenow",pct);
+ groups.forEach((g,i)=>{const el=document.getElementById("count-"+i);if(el)el.textContent=`${g.items.filter(x=>state.completed[x]).length} / ${g.items.length} completed`});
+}
+function renderSections(){
+ const root=document.getElementById("sections");root.innerHTML="";
+ groups.forEach((g,i)=>{
+  const d=document.createElement("details");d.open=i===0;
+  const s=document.createElement("summary"),left=document.createElement("div"),title=document.createElement("div"),count=document.createElement("div"),arrow=document.createElement("span");
+  title.className="section-name";title.textContent=g.title;count.className="section-count";count.id="count-"+i;arrow.className="chevron";arrow.textContent="⌄";
+  left.append(title,count);s.append(left,arrow);d.append(s);
+  const list=document.createElement("div");list.className="items";
+  g.items.forEach(item=>{const label=document.createElement("label"),cb=document.createElement("input"),txt=document.createElement("span");
+   label.className="task";cb.type="checkbox";cb.checked=!!state.completed[item];cb.addEventListener("change",()=>{state.completed[item]=cb.checked;saveState()});
+   txt.textContent=item;label.append(cb,txt);list.append(label)});
+  d.append(list);root.append(d);
+ });updateProgress();
+}
+function renderRevisions(){
+ const body=document.getElementById("revisionRows");body.innerHTML="";
+ allItems.forEach(item=>{const row=document.createElement("tr"),name=document.createElement("td");name.textContent=item;row.append(name);
+  for(let n=1;n<=3;n++){const cell=document.createElement("td"),cb=document.createElement("input");cell.className="center";cb.type="checkbox";cb.className="revision-check";
+   cb.checked=!!(state.revisions[item]&&state.revisions[item][n]);cb.setAttribute("aria-label",`${item}, revision ${n}`);
+   cb.addEventListener("change",()=>{if(!state.revisions[item])state.revisions[item]={};state.revisions[item][n]=cb.checked;saveState()});cell.append(cb);row.append(cell)}
+  body.append(row)});
+}
+document.getElementById("resetAll").addEventListener("click",()=>{if(!confirm("Reset all completed programs and revision marks? This cannot be undone."))return;state=emptyState();saveState();renderSections();renderRevisions()});
+document.getElementById("expandAll").addEventListener("click",()=>document.querySelectorAll("#sections details").forEach(d=>d.open=true));
+document.getElementById("collapseAll").addEventListener("click",()=>document.querySelectorAll("#sections details").forEach(d=>d.open=false));
+renderSections();renderRevisions();
+</script></body></html>
